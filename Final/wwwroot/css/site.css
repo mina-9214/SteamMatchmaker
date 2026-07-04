@@ -1,0 +1,151 @@
+:root {
+    --muji-bg: #F7F6F1;
+    --muji-white: #FCFCFA;
+    --muji-blue: #6A8BA3;
+    --muji-blue-dark: #55758C;
+    --muji-iron-gray: #3B3F42;
+    --muji-text-light: #8C8C8C;
+    --muji-border: #EAE8DF;
+}
+
+body {
+    background-color: var(--muji-bg);
+    color: var(--muji-iron-gray) !important;
+    font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+    letter-spacing: 0.05rem;
+    line-height: 1.8;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand,
+.nav-link,
+.text-dark {
+    font-family: 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+    color: var(--muji-iron-gray) !important;
+    letter-spacing: 0.1rem;
+    font-weight: 700;
+}
+
+.muji-navbar {
+    background-color: var(--muji-bg) !important;
+    z-index: 1050;
+    border-bottom: 1px solid var(--muji-border) !important;
+}
+
+.navbar-nav .nav-link {
+    color: var(--muji-text) !important;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem !important;
+}
+
+@media (min-width: 576px) {
+    .perfect-center-nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.dropdown-menu {
+    z-index: 1060 !important;
+    margin-top: 0 !important;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    background-color: var(--muji-white);
+    border: 1px solid var(--muji-border);
+    border-top: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 992px) {
+    .hover-dropdown:hover .dropdown-menu {
+        display: block;
+        animation: rollDown 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        transform-origin: top center;
+    }
+}
+
+@keyframes rollDown {
+    from {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+.card, .muji-card {
+    background: var(--muji-white);
+    border: 1px solid var(--muji-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.02) !important;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease !important;
+}
+
+.hover-card:hover {
+    transform: rotateY(4deg) rotateX(2deg) translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(106, 139, 163, 0.12) !important;
+}
+
+.card-img-top {
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+.muji-title-line::after {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: var(--muji-blue);
+    margin: 10px auto 0;
+}
+
+.btn {
+    border-radius: 50px !important;
+    font-weight: 600;
+    padding: 0.6rem 2rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary, .btn-muji {
+    background-color: var(--muji-blue) !important;
+    color: var(--muji-white) !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(106, 139, 163, 0.2);
+}
+
+.btn-primary:hover, .btn-muji:hover {
+    background-color: var(--muji-blue-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(106, 139, 163, 0.35);
+}
+
+.btn-outline-primary {
+    color: var(--muji-blue) !important;
+    border-color: var(--muji-blue) !important;
+    background-color: transparent !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--muji-blue) !important;
+    color: var(--muji-white) !important;
+}
+
+.bg-primary {
+    background-color: var(--muji-blue) !important;
+    color: var(--muji-white) !important;
+}
+
+.bg-primary h1, .bg-primary h2, .bg-primary h3, .bg-primary h4, .bg-primary h5, .bg-primary p {
+    color: var(--muji-white) !important;
+}
+
+.text-primary {
+    color: var(--muji-blue) !important;
+}

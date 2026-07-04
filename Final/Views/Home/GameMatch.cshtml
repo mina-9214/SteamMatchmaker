@@ -1,0 +1,58 @@
+﻿@model List<SteamMatchMaker.Models.Game>
+
+@{
+    ViewData["Title"] = "遊戲碰一下 - 知音推薦";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-warning"><i class="bi bi-stars"></i> 遊戲碰一下</h1>
+        <p class="text-muted fs-5">
+            根據與你品味相近的知音玩家，我們為你挖掘了 <strong class="text-danger">3</strong> 款你尚未擁有的潛力神作！
+        </p>
+    </div>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-warning text-center">@ViewBag.ErrorMessage</div>
+    }
+    else if (!Model.Any())
+    {
+        <div class="alert alert-info text-center fs-5">
+            你實在太 hardcore 了！與你品味相近的玩家，他們玩過的遊戲你竟然全部都有了！
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-5 justify-content-center">
+            @foreach (var game in Model)
+            {
+                var imgUrl = $"https://cdn.cloudflare.steamstatic.com/steam/apps/{game.SteamAppId}/header.jpg";
+
+                <div class="col">
+                    <div class="card h-100 shadow-lg border-0 rounded-4 hover-scale">
+                        <img src="@imgUrl" class="card-img-top rounded-top-4" alt="@game.Name">
+                        
+                        <div class="card-body text-center p-4">
+                            <h4 class="card-title fw-bold mb-3">@game.Name</h4>
+                            
+                            <a href="https://store.steampowered.com/app/@game.SteamAppId" target="_blank" class="btn btn-outline-primary rounded-pill px-4 fw-bold">
+                                <i class="bi bi-cart3"></i> 查看 Steam 商店
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .hover-scale {
+        transition: transform 0.3s ease;
+    }
+
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+</style>

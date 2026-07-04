@@ -1,0 +1,121 @@
+﻿@model SteamMatchMaker.Models.ViewModels.PartnerCardViewModel
+
+@{
+    ViewData["Title"] = "建立夥伴小圖卡";
+}
+
+<div class="container mt-5 max-w-700">
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center py-4 rounded-top-4">
+            <h2 class="fw-bold mb-0">建立你的夥伴小圖卡</h2>
+            <p class="mb-0 text-white-50">讓大家更認識你，配對精準度大提升！</p>
+        </div>
+        <div class="card-body p-5">
+            
+            <form asp-controller="Home" asp-action="CreatePartnerCard" method="post">
+                
+                <h4 class="fw-bold border-bottom pb-2 mb-4 text-primary">基本資料</h4>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-md-8">
+                        <label asp-for="Nickname" class="form-label fw-bold"></label>
+                        <input asp-for="Nickname" class="form-control form-control-lg" placeholder="輸入你的稱呼..." />
+                        <span asp-validation-for="Nickname" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Age" class="form-label fw-bold"></label>
+                        <input asp-for="Age" type="number" class="form-control form-control-lg" placeholder="秘密" />
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-5">
+                    <div class="col-md-6">
+                        <label asp-for="DiscordId" class="form-label fw-bold"><i class="bi bi-discord text-primary"></i> Discord 帳號</label>
+                        <input asp-for="DiscordId" class="form-control" placeholder="例如: gamer#1234" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SteamProfileUrl" class="form-label fw-bold"><i class="bi bi-steam text-dark"></i> Steam 社群連結</label>
+                        <input asp-for="SteamProfileUrl" class="form-control" placeholder="https://steamcommunity.com/id/..." />
+                    </div>
+                </div>
+
+                <h4 class="fw-bold border-bottom pb-2 mb-4 text-primary">遊戲喜好</h4>
+                
+                <div class="mb-4">
+                    <label class="form-label fw-bold">最喜歡的遊戲 <span class="text-secondary">(最多 3 個，從收藏庫選擇)</span></label>
+                    <select asp-for="FavoriteGameIds" class="form-select select2-owned" multiple="multiple" data-max="3"></select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">喜歡的遊戲 <span class="text-secondary">(最多 10 個，從收藏庫選擇)</span></label>
+                    <select asp-for="LikedGameIds" class="form-select select2-owned" multiple="multiple" data-max="10"></select>
+                </div>
+
+                <div class="mb-5">
+                    <label class="form-label fw-bold">想玩的遊戲 <span class="text-secondary">(最多 5 個，從全站遊戲庫選擇)</span></label>
+                    <select asp-for="WantToPlayGameIds" class="form-select select2-all" multiple="multiple" data-max="5"></select>
+                </div>
+
+                <div class="d-grid mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg fw-bold">儲存我的小圖卡</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 讓表單不要太寬，集中在畫面中間閱讀性更好 */
+    .max-w-700 {
+        max-width: 700px;
+    }
+</style>
+
+@section Scripts {
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            
+        // 1. 設定「從收藏庫選擇」的選單 (最愛、喜歡)
+        $('.select2-owned').each(function() {
+        var maxLimit = $(this).data('max'); // 抓取 HTML 上的 data-max 限制
+                
+        $(this).select2({
+        placeholder: '請輸入關鍵字搜尋你的收藏庫...',
+        maximumSelectionLength: maxLimit, // 前端防呆：限制選取數量
+        ajax: {
+        url: '/api/GamesApi/search-owned', // 去戳我們剛寫好的 API
+        dataType: 'json',
+        delay: 250, // 防抖動 (Debounce)：等使用者停下鍵盤 0.25 秒後才發請求，保護伺服器
+        data: function (params) {
+        return { q: params.term }; // 把輸入的關鍵字 (term) 變成參數 (q) 送出
+        },
+        processResults: function (data) {
+        return { results: data.results }; // 接收回傳的 JSON
+        }
+        }
+        });
+        });
+
+        // 2. 設定「從全站遊戲選擇」的選單 (想玩)
+        $('.select2-all').each(function() {
+        var maxLimit = $(this).data('max');
+                
+        $(this).select2({
+        placeholder: '請輸入關鍵字搜尋全站遊戲...',
+        maximumSelectionLength: maxLimit,
+        ajax: {
+        url: '/api/GamesApi/search-all', // 改打 search-all 的 API
+        dataType: 'json',
+        delay: 250,
+        data: function (params) { return { q: params.term }; },
+        processResults: function (data) { return { results: data.results }; }
+        }
+        });
+        });
+
+        });
+    </script>
+}
